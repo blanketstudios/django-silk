@@ -97,6 +97,16 @@ Run migrations for each database:
 The router keeps Silk's tables on the ``silk`` database and leaves other
 apps on their usual databases. It does not move existing profiling data.
 
+Django's ``TestCase`` only allows queries to the ``default`` database. In tests
+that make requests through Silk, allow the ``silk`` database too:
+
+.. code-block:: python
+
+    from django.test import TestCase
+
+    class MyViewTests(TestCase):
+        databases = {"default", "silk"}
+
 Python Snippet Formatting
 -------------------------
 
